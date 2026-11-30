@@ -7,10 +7,8 @@ import zero_le
 import le_lt_is_lt
 
 
-private theorem plus_one_gt_zero ( n : ℕ ) 
+private theorem plus_one_gt_zero ( n : ℕ )
 : n + 1 > 0 := by
-  sorry
-
 
 
 def f ( n : ℕ ) : ℕ_pos := ⟨ n+1, plus_one_gt_zero n ⟩
@@ -41,15 +39,6 @@ private theorem g_inj : injective g := by
   sorry
 
 
-private example : ∃ (V:Type) ( p : ℕ → V ) ( i : V → ℕ ), 
+private example : ∃ (V:Type) ( p : ℕ → V ) ( i : V → ℕ ),
 i ∘ p = h ∧ surjective p ∧ injective i := by
   sorry
-
-
-
-  
-
-
-
-  
-
