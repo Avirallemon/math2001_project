@@ -2,6 +2,10 @@ import integers
 import plus
 
 open _root_ renaming nat_pairs_represent_same_integer → R
+@[local app_unexpander nat_pairs_represent_same_integer]
+private def unexpandRelation : Lean.PrettyPrinter.Unexpander
+  | `($_ $args*) => `($(Lean.mkIdent `R) $args*)
+  | _ => throw ()
 
 def pair_plus ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 + y.1, x.2 + y.2 ⟩
 
