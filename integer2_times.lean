@@ -9,7 +9,7 @@ open _root_ renaming nat_pairs_represent_same_integer2 → R
 
 def pair_times ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 ⟩
 
-private theorem pair_times_comm ( x y : ℕ × ℕ ) 
+private theorem pair_times_comm ( x y : ℕ × ℕ )
 : pair_times x y = pair_times y x := by
   sorry
 
@@ -40,3 +40,4 @@ private theorem c ( x1 y1 x2 y2 : ℕ × ℕ ) : R x1 x2 → R y1 y2 → f x1 y1
 
 def ℤ.times : ℤ → ℤ → ℤ :=
   Quotient.lift₂ f c
+  
