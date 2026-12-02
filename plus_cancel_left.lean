@@ -12,6 +12,7 @@ import plus_comm
 
 
 -- Or we can do this the hard way.
+-- Feel free to comment out this portion for the previous portion.
 theorem plus_cancel_left (m n k : ℕ)
 : k + m = k + n → m = n := by
   induction k using ℕ.rec
