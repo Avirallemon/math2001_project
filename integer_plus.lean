@@ -11,13 +11,6 @@ def pair_plus ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 + y.1, x.2 + y.2 ⟩
 
 private theorem well_defined { x1 y1 : ℕ × ℕ } { x2 y2 : ℕ × ℕ }
 : R x1 x2 → R y1 y2 → R ( pair_plus x1 y1 ) ( pair_plus x2 y2 ) := by
-  intro h₁ h₂
-  rw [R] at h₁ h₂
-  --h₃ = h₁ + h₂
-  --apply R
-  -- rw [plus_comm] at h₃
-  -- re [plus_comm] at h₃
-  -- exact h₃
   sorry
 
 

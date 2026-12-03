@@ -14,15 +14,14 @@ private theorem succ_is_plus_one ( n : ℕ )
   exact h1.symm
 
 
--- private theorem plus_one_gt_zero ( n : ℕ )
 private theorem plus_one_gt_zero ( n : ℕ )
-  : n + 1 > 0 := by
-    have h1 := zero_le n
-    have h2 := lt_succ n
-    have h3 := succ_is_plus_one n
-    rw [h3] at h2
-    have h4 := le_lt_is_lt h1 h2
-    exact h4
+: n + 1 > 0 := by
+  have h1 := zero_le n
+  have h2 := lt_succ n
+  have h3 := succ_is_plus_one n
+  rw [h3] at h2
+  have h4 := le_lt_is_lt h1 h2
+  exact h4
 
 
 def f ( n : ℕ ) : ℕ_pos :=
@@ -82,7 +81,6 @@ private theorem g_inj : injective g := by
 
 private example : ∃ (V:Type) ( p : ℕ → V ) ( i : V → ℕ ),
 i ∘ p = h ∧ surjective p ∧ injective i := by
-  sorry
   apply Exists.intro ℕ_pos
   apply Exists.intro f
   apply Exists.intro g
