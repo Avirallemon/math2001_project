@@ -1,19 +1,17 @@
 import plus_cancel_right
 import plus_comm
 
--- theorem plus_cancel_left (m n k : ℕ)
--- : k + m = k + n → m = n := by
---   -- Introduce hypothesis
---   intro h
---   -- Rewrite left and right side of h with commutativity of addition
---   rewrite[plus_comm k m, plus_comm k n] at h
---   -- Finish proof by using plus_cancel_right (I did this right before)
---   exact plus_cancel_right k h
-
-
--- Or we can do this the hard way.
--- Feel free to comment out this portion for the previous portion.
 theorem plus_cancel_left (m n k : ℕ)
+: k + m = k + n → m = n := by
+  -- Introduce hypothesis
+  intro h
+  -- Rewrite left and right side of h with commutativity of addition
+  rewrite[plus_comm k m, plus_comm k n] at h
+  -- Finish proof by using plus_cancel_right (I did this right before)
+  exact plus_cancel_right k h
+
+
+theorem plus_cancel_left2 (m n k : ℕ)
 : k + m = k + n → m = n := by
   induction k using ℕ.rec
   case zero =>
