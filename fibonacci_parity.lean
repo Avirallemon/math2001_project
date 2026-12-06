@@ -102,11 +102,32 @@ private theorem fibonacci_parity_lemma (n:ℕ)
         show is_odd (Fibonacci n + Fibonacci n.succ)
         exact odd_plus_even_is_odd _ _ ⟨h2, h3⟩
 
-        
+
 theorem fibonacci_parity (n:ℕ)
 : ( n % 3 = 0 ) ↔ ( ( Fibonacci n ) % 2 = 0 )
 := by
-  sorry
+  induction n using ℕ.two_step_induction
+  case h0 =>
+    apply Iff.intro
+    case mp =>
+      intro h
+      decide
+    case mpr =>
+      intro h
+      decide
+  case h1 =>
+    apply Iff.intro
+    case mp =>
+      intro h
+      exfalso
+      contradiction
+    case mpr =>
+      intro h
+      exfalso
+      contradiction
+  case step n ih1 ih2 =>
+    
+    sorry
 
 example (n:ℕ)
 : ( n % 3 = 0 ) ↔ ( ( Fibonacci n ) % 2 = 0 )
