@@ -3,4 +3,8 @@ import ne_succ
 
 theorem lt_succ (n : ℕ)
 : n < n.succ := by
-  sorry
+  unfold lt
+  constructor
+  · unfold le
+    exact Exists.intro 1 rfl
+  · exact ne_succ n
