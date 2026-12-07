@@ -1,4 +1,3 @@
-
 import odd_plus_is_opposite_parity
 
 theorem odd_plus_odd_is_even (m n : ℕ)

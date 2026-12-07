@@ -1,4 +1,3 @@
-
 import natural_numbers
 
 open Classical
