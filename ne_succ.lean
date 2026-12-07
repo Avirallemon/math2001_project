@@ -1,7 +1,7 @@
 import natural_numbers
 import peano
 
-theorem ne_succ ( n : ℕ )
+theorem ne_succ ( n : ℕ ) 
 : n ≠ n.succ := by
   induction n using ℕ.rec
   case zero =>
