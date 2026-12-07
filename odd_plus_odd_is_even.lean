@@ -11,4 +11,4 @@ theorem odd_plus_odd_is_even (m n : ℕ)
   change (if (n % 2).succ = 2 then 0 else (n % 2).succ) = 0
   rw [hn]
   have h2 : ℕ.succ 1 = 2 := rfl
-  rw [if_pos h2]
+  dsimp [h2]
