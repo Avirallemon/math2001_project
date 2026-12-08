@@ -17,7 +17,7 @@ example : ¬ surjective g := by
 | zero => contradiction
 | succ a => contradiction
 
---merge conflict, just accepted both
+example : ¬ surjective g := by
   intro hsurj
   unfold surjective at hsurj
   have h := hsurj 0
