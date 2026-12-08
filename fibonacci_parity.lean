@@ -102,11 +102,113 @@ private theorem fibonacci_parity_lemma (n:ℕ)
         show is_odd (Fibonacci n + Fibonacci n.succ)
         exact odd_plus_even_is_odd _ _ ⟨h2, h3⟩
 
-        
+
 theorem fibonacci_parity (n:ℕ)
 : ( n % 3 = 0 ) ↔ ( ( Fibonacci n ) % 2 = 0 )
 := by
-  sorry
+  /- We will be using two step induction for this proof
+  because the fibonacci numbers are defined by recursion
+  using the previous two steps -/
+  induction n using ℕ.two_step_induction
+  -- Need to prove 0 % 3 = 0 ↔ F 0 % 2 = 0
+  case h0 =>
+    /- To prove iff statement we split it up into the two
+    implication directions -/
+    apply Iff.intro
+    case mp =>
+      intro h
+      decide -- proof of F 0 % 2 = 0 is trivial so used decide
+    case mpr =>
+      intro h
+      decide -- again trivial proof
+  case h1 =>
+    -- Here, both sides of the implication are false
+    apply Iff.intro
+    case mp =>
+      -- Introducing false statment 1 % 3 = 0 and calling contradiction
+      intro h
+      exfalso
+      contradiction
+    case mpr =>
+      -- Again F 1 % 2 = 0 is false so used contradiction here
+      intro h
+      exfalso
+      contradiction
+  case step n ih1 ih2 =>
+    -- Definition of fib sequence, useful in later proving
+    have fib : F n.succ.succ = F n + F n.succ := rfl
+    /- Calls the fibonacci parity lemma and splits it into 3 cases.
+    Splits each and statement for each case into h1, h2, h3 to be used in later proving -/
+    rcases fibonacci_parity_lemma n with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
+    case inl =>
+      -- Both sides of the implications are false, need to prove a contradiction
+      apply Iff.intro
+      case mp =>
+        intro h
+        exfalso
+        -- Here need to disprove n.succ.succ % 3 = 0
+        -- Proof of n.succ % 3 = 1 by the succ_mod_3 lemma
+        have h4 : n.succ % 3 = 1 := by
+          exact (succ_mod_3 n).2.1 h1
+        -- Proof of n.succ.succ % 3 = 2 again by the succ_mod_3 lemma
+        have nh : n.succ.succ % 3 = 2 := by
+          exact (succ_mod_3 n.succ).2.2 h4
+        -- We have h and nh contradicting themselves, we place h in nh to get 0=2
+        rw [h] at nh
+        contradiction
+      case mpr =>
+        intro h
+        exfalso
+        -- Here need to disprove F n.succ.succ % 2 = 0
+        -- Rewrites with fibonacci recursive def
+        rw[fib] at h
+        /- Since F n is even and F n.succ is odd, we get (F n + F n.succ) % 2 = 1
+        by the even_plus_odd_is_odd lemma -/
+        have nh : (F n + F n.succ) % 2 = 1 := by
+          exact even_plus_odd_is_odd (F n) (F n.succ) ⟨h2, h3⟩
+        -- h and nh contradict each other, so places them inside each other to get 0=1 contradiction
+        rw [h] at nh
+        contradiction
+    case inr.inl =>
+      -- Both sides of the implications are true so we prove each of them
+      apply Iff.intro
+      case mp =>
+        intro h
+        -- Proves F n.succ.succ is even because F n is odd and F n.succ is odd by odd_plus_odd_is_even
+        exact odd_plus_odd_is_even (F n) (F n.succ) ⟨h2, h3⟩
+      case mpr =>
+        intro h
+        -- Proves n.succ % 3 = 2 from the succ_mod_3 lemma
+        have h4 : n.succ % 3 = 2 := by
+          exact (succ_mod_3 n).2.2 h1
+        -- Proves n.succ.succ % 3 = 0 again by succ_mod_3 and exacts it
+        exact (succ_mod_3 n.succ).1 h4
+    case inr.inr =>
+      -- Both sides of the implications are false, need to prove a contradiction
+      apply Iff.intro
+      case mp =>
+        intro h
+        exfalso
+        -- Here need to disprove n.succ.succ % 3 = 0
+        -- Proof of n.succ % 3 = 0 by the succ_mod_3 lemma
+        have h4 : n.succ % 3 = 0 := by
+          exact (succ_mod_3 n).1 h1
+        -- Proof of n.succ.succ % 3 = 1 again by the succ_mod_3 lemma
+        have nh : n.succ.succ % 3 = 1 := by
+          exact (succ_mod_3 n.succ).2.1 h4
+        -- We have h and nh contradicting themselves, we place h in nh to get 0=1
+        rw [h] at nh
+        contradiction
+      case mpr =>
+        intro h
+        exfalso
+        -- Here need to disprove F n.succ.succ % 2 = 0
+        -- Proves F n.succ.succ % 2 = 1 from odd plus even is odd
+        have nh : F n.succ.succ % 2 = 1 := by
+          exact odd_plus_even_is_odd (F n) (F n.succ) ⟨h2, h3⟩
+        -- We have h and nh contradicting, rewrites to combine them and finds the contradiction 0=1
+        rw [h] at nh
+        contradiction
 
 example (n:ℕ)
 : ( n % 3 = 0 ) ↔ ( ( Fibonacci n ) % 2 = 0 )
