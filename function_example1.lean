@@ -22,3 +22,11 @@ example (a b: ℕ) (hab : a ≠ b) : ¬ injective f := by
     rfl
   apply hab
   exact h3
+
+
+example : ¬ injective f := by
+  unfold injective
+  intro h
+  have h1 : (0,1) = (1,0) :=  h  (0,1) (1,0) rfl
+  injection h1 with h2 h3
+  contradiction
